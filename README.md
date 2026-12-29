@@ -15,7 +15,7 @@
 - **Zero setup, hosted remote MCP:** Connect directly to `https://routeanyday.com/mcp` — no local Docker, Node, or Python server to run.
 - **Hotels + Vacation Rentals + Airbnb:** Switch cleanly between `"hotel"` (default), `"vacation_rental"` (apartments/villas/Vrbo), and `"airbnb"` live listings in one unified JSON schema.
 - **Rich filtering & guest reviews:** Filter by neighborhood/area (`"near beach"`, `"city center"`, `"by the river"`), amenities (`["pool", "spa", "sea view"]`), star ratings, full-stay budget, and pull structured guest reviews + OTA quotes on demand.
-- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google API key at [routeanyday.com/account](https://routeanyday.com/account). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring searches ($1.20/1k).
+- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google or GitHub API key at [routeanyday.com/account](https://routeanyday.com/account) (or 1-click bot Device Flow via `POST /v1/auth/device`). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring searches ($1.20/1k).
 
 ---
 
@@ -131,6 +131,14 @@ node examples/search_hotels.mjs "Barcelona" 2027-03-10 2027-03-14
 ```
 
 > Pass an optional `ROUTEANYDAY_API_KEY` environment variable (free at [routeanyday.com/account](https://routeanyday.com/account)) to unlock **120 searches/day (1,500/month)** instead of the anonymous 30/day limit.
+
+### 1-Click Bot & Agent Sign-In (OAuth 2.0 Device Flow)
+
+Agents and CLIs can obtain a user's free API key (`120/day`, `1,500/month`) without manual copy/paste using RFC 8628 Device Flow:
+
+1. `POST https://routeanyday.com/v1/auth/device` with `{"client_name": "Your Agent"}` → returns `device_code` and `verification_uri_complete`.
+2. Send `verification_uri_complete` to the user to approve with **Google or GitHub** in 1 click.
+3. Poll `POST https://routeanyday.com/v1/auth/device/token` with `{"device_code": "..."}` every 5 seconds until `200 OK` returns `api_key` (`Authorization: Bearer ...`) and `mcp_url`.
 
 ---
 
