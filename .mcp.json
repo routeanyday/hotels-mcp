@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "routeanyday-hotels": {
+      "type": "http",
+      "url": "https://routeanyday.com/mcp"
+    }
+  }
+}
