@@ -6,7 +6,7 @@
 - **REST API (OpenAPI 3.1):** `https://routeanyday.com/v1/openapi.json`
 - **Agent Setup (`llms.txt`):** `https://routeanyday.com/llms.txt`
 - **Live Web Search & Docs:** [routeanyday.com](https://routeanyday.com) · [Hotel MCP Guide](https://routeanyday.com/guides/hotel-mcp-server) · [Free Hotel API Guide](https://routeanyday.com/guides/free-hotel-search-api) · [Flight Search MCP](https://github.com/routeanyday/flights-mcp)
-- **Full Travel Suite (Flights + Hotels + Airbnb + Tours + eSIM):** [routeanyday/travel](https://github.com/routeanyday/travel)
+- **Full Travel Suite (Flights + Hotels + Airbnb + Tours + Restaurants + eSIM):** [routeanyday/travel](https://github.com/routeanyday/travel)
 
 ---
 
@@ -15,7 +15,7 @@
 - **Zero setup, hosted remote MCP:** Connect directly to `https://routeanyday.com/mcp` — no local Docker, Node, or Python server to run.
 - **Hotels + Vacation Rentals + Airbnb:** Switch cleanly between `"hotel"` (default), `"vacation_rental"` (apartments/villas/Vrbo), and `"airbnb"` live listings in one unified JSON schema.
 - **Rich filtering & guest reviews:** Filter by neighborhood/area (`"near beach"`, `"city center"`, `"by the river"`), amenities (`["pool", "spa", "sea view"]`), star ratings, full-stay budget, and pull structured guest reviews + OTA quotes on demand.
-- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google or GitHub API key at [routeanyday.com/account](https://routeanyday.com/account) (or 1-click bot Device Flow via `POST /v1/auth/device`). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring searches ($1.20/1k).
+- **Generous free tier:** **30 live searches/day** with no signup, or **120/day (1,500/month)** with a free Google or GitHub API key at [routeanyday.com/account](https://routeanyday.com/account) (or 1-click bot Device Flow via `POST /v1/auth/device`). Commercial prepaid packs start at $12 one-time for 10,000 non-expiring credits ($1.20/1k, excluding applicable tax).
 
 ---
 
